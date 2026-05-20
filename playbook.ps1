@@ -39,7 +39,7 @@ switch ($mode)
 
 # Progress Bar
 $i = 0
-$g = 13
+$g = 14
 $activity = "Notebook Setup"
 
 # Create directories
@@ -252,6 +252,7 @@ $i++
 Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
 
 $wingetSoftware = @(
+    "Brave.Brave"
     "VideoLAN.VLC"
     "Cockos.REAPER"
     "Neovim.Neovim"
@@ -307,6 +308,46 @@ foreach ($cmd in $cmds)
         Write-Host -ForegroundColor Green "Set Desktop shortcut: $netScripts\$cmd.cmd -> $cmd.lnk"
         $shortcut.Save()
     }
+}
+
+# Brave Debloating
+$i++
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+
+$braveRegPath = "HKLM:\Software\Policies\BraveSoftware\Brave"
+if (-not (Test-Path $braveRegPath)) {
+    New-Item -Path $braveRegPath -Force | Out-Null
+}
+
+# Policies
+$dwordPolicies = @{
+    BraveAIChatEnabled         = 0
+    BraveRewardsDisabled       = 1
+    BraveWalletDisabled        = 1
+    BraveVPNDisabled           = 1
+    TorDisabled                = 1
+    BraveP3AEnabled            = 0
+    BraveStatsPingEnabled      = 0
+    BraveWebDiscoveryEnabled   = 0
+    BraveNewsDisabled          = 1
+    BraveTalkDisabled          = 1
+    BraveSpeedreaderEnabled    = 0
+    BraveWaybackMachineEnabled = 0
+    BravePlaylistEnabled       = 0
+    SyncDisabled               = 0
+    PasswordManagerEnabled     = 0
+    AutofillAddressEnabled     = 0
+    AutofillCreditCardEnabled  = 0
+    TranslateEnabled           = 0
+}
+
+foreach ($key in $dwordPolicies.Keys) {
+    New-ItemProperty `
+        -Path $braveRegPath `
+        -Name $key `
+        -Value $dwordPolicies[$key] `
+        -PropertyType DWord `
+        -Force | Out-Null
 }
 
 # End Progress Bar
