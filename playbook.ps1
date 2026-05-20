@@ -44,7 +44,7 @@ $activity = "Notebook Setup"
 
 # Create directories
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Create directories"
 $dirs = @(
     "C:\LGServer"
     "C:\LGServer\Media"
@@ -73,7 +73,7 @@ foreach ($dir in $dirs)
 
 # Copy Wallpaper
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Copy Wallpapers"
 
 $wallpaperPath = "C:\Users\$user\Pictures\Laserzentrale\$wallpaper"
 if(-not (Test-Path -Path $wallpaperPath))
@@ -83,7 +83,7 @@ if(-not (Test-Path -Path $wallpaperPath))
 
 # Set hostname
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Set hostname"
 
 if ($($env:COMPUTERNAME) -ne $notebook) 
 {
@@ -94,7 +94,7 @@ if ($($env:COMPUTERNAME) -ne $notebook)
 
 # Disable IPv6
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Disable IPv6"
 
 $adapters = Get-NetAdapterBinding | Select-Object Name, DisplayName, ComponentID, Enabled
 foreach ($adapter in $adapters) 
@@ -107,7 +107,7 @@ foreach ($adapter in $adapters)
 
 # Deactivate Windows Firewall
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Disable Windows firewall"
 
 $firewallState = Get-NetFirewallProfile -All
 if ($true -in $firewallState.Enabled)
@@ -122,7 +122,7 @@ if ($true -in $firewallState.Enabled)
 
 # Install Lasergraph Software
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Install Lasergraph Software"
 
 $lgsoftware = @(
     "https://laseranimation.com/download/LGControl/LGControl--2020-04-09.exe"
@@ -151,7 +151,7 @@ foreach ($url in $lgsoftware)
 
 # Download Lasergraph User manuals
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Download Lasergraph user manuals"
 
 $lgmanual = @(
     "https://laseranimation.com/download/dsp/Complete%20Manual--2025-04-04.pdf"
@@ -169,7 +169,7 @@ foreach ($url in $lgmanual)
 
 # Install Tascam Audiointerface driver
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Install Tascam Audiointerface driver"
 
 $url = "https://www.tascam.eu/sw/uh-7000/UH-7000_DR_v102_win.zip"
 $software = $url.Split('/')[-1]
@@ -191,7 +191,7 @@ if (-not (Test-Path -Path "C:\LGServer\Software\$software"))
 
 # Install LoopMidi
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Install LoopMidi"
 
 $url = "https://www.tobias-erichsen.de/wp-content/uploads/2020/01/loopMIDISetup_1_0_16_27.zip"
 $software = $url.Split('/')[-1]
@@ -214,7 +214,7 @@ if (-not (Test-Path -Path "C:\LGServer\Software\$software"))
 
 # Install lasergraph-timecode-importer
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Install lasergraph-timecode-importer"
 
 $url = "https://github.com/laser-zentrale-de/lasergraph-timecode-importer/releases/download/v1.1.1/lasergraph-timecode-importer_1.1.1_windows_x86_64.zip"
 $software = $url.Split('/')[-1]
@@ -249,7 +249,7 @@ if (-not (Test-Path -Path "C:\LGServer\Software\$software"))
 
 # Winget Software
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Winget Software"
 
 $wingetSoftware = @(
     "Brave.Brave"
@@ -273,7 +273,7 @@ foreach ($software in $wingetSoftware)
 
 # Neovim
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Neovim setup"
 
 $nvimConfig = "C:\Users\$user\AppData\Local\nvim\init.lua"
 if (-not (Test-Path -Path $nvimConfig))
@@ -283,7 +283,7 @@ if (-not (Test-Path -Path $nvimConfig))
 
 # Copy NetworkAdapter scripts to desktop
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Copy NetworkAdapter scripts"
 
 $cmds = @(
     "Set-DynamicIP"
@@ -312,7 +312,7 @@ foreach ($cmd in $cmds)
 
 # Brave Debloating
 $i++
-Write-Progress -Activity $activity -PercentComplete ($i/$g*100)
+Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Brave debloating"
 
 $braveRegPath = "HKLM:\Software\Policies\BraveSoftware\Brave"
 if (-not (Test-Path $braveRegPath)) {
