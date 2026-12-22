@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>laser-zentrale-de/renovate"],
+  "customDatasources": {
+    "html": {
+      "defaultRegistryUrlTemplate": "{{packageName}}",
+      "format": "html"
+    }
+  },
+  "customManagers": [
+    {
+      "description": "Lasergraph software and manuals from laseranimation.com",
+      "customType": "regex",
+      "managerFilePatterns": ["/^playbook\\.ps1$/"],
+      "matchStrings": [
+        "https://laseranimation\\.com/download/[^/]+/(?<depName>[^\"/]+?)--(?<currentValue>\\d{4}-\\d{2}-\\d{2})\\.(?:exe|pdf)"
+      ],
+      "datasourceTemplate": "custom.html",
+      "packageNameTemplate": "https://laseranimation.com/downloads/",
+      "extractVersionTemplate": "/{{{depName}}}--(?<version>\\d{4}-\\d{2}-\\d{2})\\.(?:exe|pdf)$",
+      "versioningTemplate": "regex:^(?<minor>\\d{4})-(?<patch>\\d{2})-(?<build>\\d{2})$"
+    },
+    {
+      "description": "Tascam UH-7000 Windows driver",
+      "customType": "regex",
+      "managerFilePatterns": ["/^playbook\\.ps1$/"],
+      "matchStrings": [
+        "https://www\\.tascam\\.eu/sw/uh-7000/UH-7000_DR_v(?<currentValue>\\d+)_win\\.zip"
+      ],
+      "depNameTemplate": "UH-7000_DR",
+      "datasourceTemplate": "custom.html",
+      "packageNameTemplate": "https://www.tascam.eu/en/downloads/archive/uh-7000",
+      "extractVersionTemplate": "UH-7000_DR_v(?<version>\\d+)_win\\.zip$",
+      "versioningTemplate": "regex:^(?<major>\\d)(?<minor>\\d)(?<patch>\\d)$"
+    },
+    {
+      "description": "loopMIDI (upload path contains year/month, so it is part of the version)",
+      "customType": "regex",
+      "managerFilePatterns": ["/^playbook\\.ps1$/"],
+      "matchStrings": [
+        "https://www\\.tobias-erichsen\\.de/wp-content/uploads/(?<currentValue>\\d{4}/\\d{2}/loopMIDISetup_\\d+_\\d+_\\d+_\\d+)\\.zip"
+      ],
+      "depNameTemplate": "loopMIDI",
+      "datasourceTemplate": "custom.html",
+      "packageNameTemplate": "https://www.tobias-erichsen.de/software/loopmidi.html",
+      "extractVersionTemplate": "/wp-content/uploads/(?<version>\\d{4}/\\d{2}/loopMIDISetup_\\d+_\\d+_\\d+_\\d+)\\.zip$",
+      "versioningTemplate": "regex:^\\d{4}/\\d{2}/loopMIDISetup_(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)_(?<build>\\d+)$"
+    },
+    {
+      "description": "GitHub release downloads",
+      "customType": "regex",
+      "managerFilePatterns": ["/^playbook\\.ps1$/"],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/v(?<currentValue>[^/]+)/[^\"]+\""
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ]
+}
