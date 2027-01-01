@@ -126,12 +126,12 @@ Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Install
 
 $lgsoftware = @(
     "https://laseranimation.com/download/LGControl/LGControl--2020-04-09.exe"
-    "https://laseranimation.com/download/LGRemote/LGRemote--2025-04-16.exe"
+    "https://laseranimation.com/download/LGRemote/LGRemote--2026-10-06.exe"
     "https://laseranimation.com/download/LGStatus/LGStatus--2025-05-02.exe"
-    "https://laseranimation.com/download/LGTimecode/LGTimecode--2024-11-29.exe"
+    "https://laseranimation.com/download/LGTimecode/LGTimecode--2026-09-22.exe"
     "https://laseranimation.com/download/LpvCreator/LpvCreator--2025-07-22.exe"
     "https://laseranimation.com/download/LpvPlayer/LpvPlayer--2025-07-22.exe"
-    "https://laseranimation.com/download/proTizeConverter/proTizeConverterDSP--2023-09-25.exe"
+    "https://laseranimation.com/download/proTizeConverter/proTizeConverterDSP--2026-09-11.exe"
     "https://laseranimation.com/download/IldaViewer/IldaViewer--2024-11-05.exe"
 )
 
@@ -154,7 +154,7 @@ $i++
 Write-Progress -Activity $activity -PercentComplete ($i/$g*100) -Status "Download Lasergraph user manuals"
 
 $lgmanual = @(
-    "https://laseranimation.com/download/dsp/Complete%20Manual--2025-04-04.pdf"
+    "https://laseranimation.com/download/dsp/Complete%20Manual--2025-09-16.pdf"
 )
 
 foreach ($url in $lgmanual)
